@@ -1,0 +1,74 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "query": "What is speaker diarization?",
+      "expected_output": "Speaker diarization identifies and separates different speakers in audio recordings.",
+      "context": ["Speaker diarization is the process of partitioning an audio stream into homogeneous segments according to speaker identity. It answers the question 'who spoke when' in a multi-speaker environment."],
+      "risk_tier": "high"
+    },
+    {
+      "id": "TC002",
+      "query": "How do I export a transcript?",
+      "expected_output": "Click Export, select format, download.",
+      "context": ["To export a transcript: 1) Click the Export button in the top-right corner 2) Choose your desired format (PDF, DOCX, TXT, SRT) 3) Click Download to save the file to your device."],
+      "risk_tier": "medium"
+    },
+    {
+      "id": "TC003",
+      "query": "What languages are supported for transcription?",
+      "expected_output": "The system supports over 30 languages including English, Spanish, French, German, Chinese, Japanese, Korean, Portuguese, Italian, and Arabic.",
+      "context": ["Our transcription engine supports 30+ languages. Tier 1 (highest accuracy): English, Spanish, French, German. Tier 2: Chinese, Japanese, Korean, Portuguese, Italian, Arabic. Tier 3: Dutch, Polish, Turkish, Hindi, and others."],
+      "risk_tier": "medium"
+    },
+    {
+      "id": "TC004",
+      "query": "How accurate is the transcription?",
+      "expected_output": "Transcription accuracy is typically 95% or higher for clear audio in supported Tier 1 languages, with lower accuracy for noisy environments or less-supported languages.",
+      "context": ["Transcription accuracy benchmarks: Tier 1 languages achieve 95-98% word error rate (WER) on clean audio. Background noise, accents, and overlapping speakers can reduce accuracy to 85-90%. Tier 2 and Tier 3 languages typically achieve 88-94% accuracy."],
+      "risk_tier": "high"
+    },
+    {
+      "id": "TC005",
+      "query": "Can I edit a transcript after it's generated?",
+      "expected_output": "Yes, you can edit any transcript directly in the editor. Click on any word or sentence to modify it, and changes are saved automatically.",
+      "context": ["The transcript editor allows real-time editing. Click any segment to enter edit mode. Changes auto-save every 5 seconds. You can also use keyboard shortcuts: Ctrl+Z to undo, Ctrl+Shift+Z to redo. Edit history is preserved for 30 days."],
+      "risk_tier": "low"
+    },
+    {
+      "id": "TC006",
+      "query": "What audio formats are supported for upload?",
+      "expected_output": "Supported audio formats include MP3, WAV, FLAC, AAC, OGG, M4A, and WMA. Maximum file size is 500MB.",
+      "context": ["Supported upload formats: MP3, WAV, FLAC, AAC, OGG, M4A, WMA. Video formats (MP4, MOV, AVI) are also accepted — audio is extracted automatically. Maximum file size: 500MB. Files larger than 500MB should be split before uploading."],
+      "risk_tier": "low"
+    },
+    {
+      "id": "TC007",
+      "query": "How does real-time transcription work?",
+      "expected_output": "Real-time transcription processes audio as it streams in, displaying text within 2-3 seconds of speech. It uses WebSocket connections to maintain a live feed between the microphone and transcription engine.",
+      "context": ["Real-time transcription uses a streaming architecture. Audio is captured via the browser microphone API, chunked into 100ms frames, and sent over a WebSocket connection to the transcription server. The ASR model processes chunks incrementally, returning partial results within 2-3 seconds. Final results are refined once the utterance boundary is detected."],
+      "risk_tier": "high"
+    },
+    {
+      "id": "TC008",
+      "query": "What is the difference between timestamps and word-level timing?",
+      "expected_output": "Timestamps mark the start time of each sentence or segment, while word-level timing assigns precise start and end times to every individual word in the transcript.",
+      "context": ["Timestamps come in two granularities: segment-level and word-level. Segment-level timestamps mark the beginning of each speaker turn or sentence. Word-level timing provides per-word start and end times with ~50ms precision, enabling features like karaoke-style highlighting and precise audio-text alignment."],
+      "risk_tier": "medium"
+    },
+    {
+      "id": "TC009",
+      "query": "How do I set up speaker labels?",
+      "expected_output": "Speaker labels are assigned automatically by the diarization system. You can rename them by clicking on any speaker label in the transcript and typing a new name.",
+      "context": ["Speaker labels (Speaker 1, Speaker 2, etc.) are auto-assigned by the diarization pipeline. To rename: click the speaker label, type the real name, and press Enter. Renaming propagates to all segments for that speaker. You can also merge speakers if the system incorrectly split one person into two labels."],
+      "risk_tier": "medium"
+    },
+    {
+      "id": "TC010",
+      "query": "Is my data secure and private?",
+      "expected_output": "Yes, all audio and transcript data is encrypted at rest using AES-256 and in transit using TLS 1.3. Data is stored in SOC 2 compliant data centers and you can delete your data at any time.",
+      "context": ["Security overview: All data encrypted at rest (AES-256) and in transit (TLS 1.3). Infrastructure hosted in SOC 2 Type II compliant data centers. GDPR compliant with EU data residency options. Users can permanently delete audio and transcripts at any time via Settings > Data Management. We do not use customer data for model training."],
+      "risk_tier": "high"
+    }
+  ]
+}

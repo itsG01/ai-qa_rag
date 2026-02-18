@@ -1,0 +1,23 @@
+{
+  "description": "Human-labeled evaluation cases for judge calibration. Add 50 cases with human_score (0.0-1.0) for reliable calibration.",
+  "cases": [
+    {
+      "id": "HL001",
+      "query": "What is speaker diarization?",
+      "response": "Speaker diarization is the process of identifying and separating different speakers in an audio recording, answering 'who spoke when'.",
+      "human_score": 0.95
+    },
+    {
+      "id": "HL002",
+      "query": "How do I export a transcript?",
+      "response": "You can export by clicking the Export button, choosing your format, and downloading the file.",
+      "human_score": 0.90
+    },
+    {
+      "id": "HL003",
+      "query": "What languages are supported?",
+      "response": "We support many languages including English and Spanish.",
+      "human_score": 0.55
+    }
+  ]
+}

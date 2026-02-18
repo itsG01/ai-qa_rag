@@ -1,0 +1,7 @@
+deepeval
+ragas
+pytest
+python-dotenv
+schedule
+scipy
+requests
